@@ -13,4 +13,5 @@ A responsive full-stack task management web application with cloud PostgreSQL pe
 - **Security:** Implements XSS input sanitization and Supabase Row-Level Security (RLS) policies.
 
 ## Live Demo
-[Add your Vercel deployment link here]
+
+https://fullstack-task-manager-rouge.vercel.app/
