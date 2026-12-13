@@ -1,5 +1,5 @@
 // 1. Initialize Supabase Client
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_URL = 'https://lltlrxyawkwmhxzbktwy.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsdGxyeHlhd2t3bWh4emJrdHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxODk2MjUsImV4cCI6MjExMjc2NTYyNX0.PswfqPXgLH79dEiC-lGqUCzftTzG7MeN_EYeRHKXvVo
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
