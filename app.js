@@ -26,7 +26,7 @@ async function fetchTasks() {
 
   if (error) {
     console.error('Error fetching tasks:', error);
-    loadingMsg.textContent = 'Failed to load tasks. Check API keys.';
+    loadingMsg.textContent = 'Failed to load tasks. Check API keys or RLS policies.';
     loadingMsg.style.display = 'block';
     return;
   }
@@ -48,7 +48,12 @@ taskForm.addEventListener('submit', async (e) => {
     .insert([{ title, priority }])
     .select();
 
-  if (!error && data) {
+  if (error) {
+    console.error('Error adding task:', error);
+    return;
+  }
+
+  if (data) {
     tasks.unshift(data[0]);
     taskInput.value = '';
     renderTasks();
@@ -99,22 +104,28 @@ function renderTasks() {
   filtered.forEach(task => {
     const li = document.createElement('li');
     li.className = `task-item ${task.is_completed ? 'completed' : ''}`;
+    // Fixed: Wrapped ${task.id} in single quotes to support UUIDs
     li.innerHTML = `
-      <div class="task-info" onclick="toggleTask(${task.id}, ${task.is_completed})">
+      <div class="task-info" onclick="toggleTask('${task.id}', ${task.is_completed})">
         <input type="checkbox" ${task.is_completed ? 'checked' : ''} />
         <span>${escapeHTML(task.title)}</span>
-        <span class="badge ${task.priority}">${task.priority}</span>
+        <span class="badge ${escapeHTML(task.priority)}">${escapeHTML(task.priority)}</span>
       </div>
-      <button class="delete-btn" onclick="deleteTask(${task.id})">Delete</button>
+      <button class="delete-btn" onclick="deleteTask('${task.id}')">Delete</button>
     `;
     taskList.appendChild(li);
   });
 }
 
-// Prevent XSS attacks
+// Prevent XSS attacks (Fixed single-quote syntax error)
 function escapeHTML(str) {
-  return str.replace(/[&<>'"]/g, tag => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  if (!str) return '';
+  return String(str).replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    "'": '&#39;',
+    '"': '&quot;'
   }[tag]));
 }
 
